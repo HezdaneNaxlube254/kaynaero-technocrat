@@ -1,0 +1,190 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="hero" class="hero">
+    <div class="hero-content">
+        <div class="typewriter-container">
+            <h1 class="hero-title">KAYNAERO TECHNOCRATS</h1>
+            <div class="typewriter">
+                <span class="typewriter-text">Engineering Flight. Coding Ideas. Shaping Futures.</span>
+            </div>
+        </div>
+        <p class="hero-subtitle">Where Aerospace Engineering Meets Digital Innovation</p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Work</a>
+            <a href="#contact" class="btn btn-secondary">Let's Collaborate</a>
+        </div>
+    </div>
+    <div class="hero-background">
+        <div class="orbit-path"></div>
+    </div>
+</section>
+
+<!-- Featured Projects -->
+<section id="projects" class="section projects-section">
+    <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            {% for project in featured_projects %}
+            <div class="project-card">
+                <div class="project-image">
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                    {% else %}
+                    <div class="project-placeholder">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">{{ project.title }}</h3>
+                    <p class="project-description">{{ project.description|truncatewords:20 }}</p>
+                    <div class="project-tech">
+                        {% for tech in project.technologies.split %}
+                        <span class="tech-tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="project-links">
+                        {% if project.github_link %}
+                        <a href="{{ project.github_link }}" class="project-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        {% endif %}
+                        {% if project.live_link %}
+                        <a href="{{ project.live_link }}" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-projects">
+                <h3>No featured projects yet</h3>
+                <p>Add projects through the admin panel to see them here.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Skills Overview -->
+<section id="skills-overview" class="section skills-overview">
+    <div class="container">
+        <h2 class="section-title">Technical Arsenal</h2>
+        <div class="skills-grid">
+            {% for skill in skills %}
+            <div class="skill-item">
+                <div class="skill-icon">
+                    <i class="{{ skill.icon_class|default:'fas fa-cog' }}"></i>
+                </div>
+                <div class="skill-info">
+                    <h4>{{ skill.name }}</h4>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: {{ skill.proficiency }}%"></div>
+                    </div>
+                    <span class="skill-percentage">{{ skill.proficiency }}%</span>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-skills">
+                <h3>No skills added yet</h3>
+                <p>Add skills through the admin panel to see them here.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="section experience-section">
+    <div class="container">
+        <h2 class="section-title">Flight Path</h2>
+        <div class="timeline">
+            {% for exp in experiences %}
+            <div class="timeline-item">
+                <div class="timeline-date">{{ exp.start_date|date:"Y" }} - {% if exp.current %}Present{% else %}{{ exp.end_date|date:"Y" }}{% endif %}</div>
+                <div class="timeline-content">
+                    <h3>{{ exp.title }}</h3>
+                    <h4>{{ exp.company }}</h4>
+                    <p>{{ exp.description }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-experience">
+                <h3>No experience added yet</h3>
+                <p>Add experience through the admin panel to see it here.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section contact-section">
+    <div class="container">
+        <h2 class="section-title">Ready for Takeoff?</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Let's Build Something Amazing</h3>
+                <p>Ready to collaborate on aerospace innovation or software development? Let's connect!</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>{{ site_settings.contact_email }}</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>{{ site_settings.address }}</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>{{ site_settings.phone_number }}</span>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    {% if site_settings.github_url %}
+                    <a href="{{ site_settings.github_url }}" class="social-link" target="_blank" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% if site_settings.linkedin_url %}
+                    <a href="{{ site_settings.linkedin_url }}" class="social-link" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% if site_settings.twitter_url %}
+                    <a href="{{ site_settings.twitter_url }}" class="social-link" target="_blank" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% if site_settings.facebook_url %}
+                    <a href="{{ site_settings.facebook_url }}" class="social-link" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% if site_settings.instagram_url %}
+                    <a href="{{ site_settings.instagram_url }}" class="social-link" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% if site_settings.youtube_url %}
+                    <a href="{{ site_settings.youtube_url }}" class="social-link" target="_blank" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                {% if site_settings.logo %}
+                <img src="{{ site_settings.logo.url }}" alt="{% if site_settings.site_name %}{{ site_settings.site_name }}{% else %}Kaynaero Technocrats{% endif %}" class="footer-logo">
+                {% endif %}
+                <h3>{% if site_settings.site_name %}{{ site_settings.site_name }}{% else %}Kaynaero Technocrats{% endif %}</h3>
+                <p>Precision in Thought, Flight in Action.</p>
+            </div>
+            <div class="footer-contact">
+                {% if site_settings.contact_email %}
+                <div class="footer-contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>{{ site_settings.contact_email }}</span>
+                </div>
+                {% endif %}
+                {% if site_settings.phone_number %}
+                <div class="footer-contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>{{ site_settings.phone_number }}</span>
+                </div>
+                {% endif %}
+                {% if site_settings.address %}
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>{{ site_settings.address }}</span>
+                </div>
+                {% endif %}
+            </div>
+            <div class="footer-social">
+                <h4>Connect With Us</h4>
+                <div class="footer-links">
+                    {% if site_settings.github_url %}
+                    <a href="{{ site_settings.github_url }}" class="footer-link" target="_blank" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% if site_settings.linkedin_url %}
+                    <a href="{{ site_settings.linkedin_url }}" class="footer-link" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% if site_settings.twitter_url %}
+                    <a href="{{ site_settings.twitter_url }}" class="footer-link" target="_blank" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% if site_settings.facebook_url %}
+                    <a href="{{ site_settings.facebook_url }}" class="footer-link" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% if site_settings.instagram_url %}
+                    <a href="{{ site_settings.instagram_url }}" class="footer-link" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% if site_settings.youtube_url %}
+                    <a href="{{ site_settings.youtube_url }}" class="footer-link" target="_blank" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 {% if site_settings.site_name %}{{ site_settings.site_name }}{% else %}Kaynaero Technocrats{% endif %}. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

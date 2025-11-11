@@ -1,0 +1,73 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section skills-page">
+    <div class="container">
+        <h2 class="section-title">Technical Expertise</h2>
+        
+        <!-- Aerospace Skills -->
+        <div class="skills-category">
+            <h3 class="category-title">🚀 Aerospace Engineering</h3>
+            <div class="skills-grid">
+                {% for skill in aerospace_skills %}
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="{{ skill.icon_class|default:'fas fa-rocket' }}"></i>
+                    </div>
+                    <div class="skill-info">
+                        <h4>{{ skill.name }}</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: {{ skill.proficiency }}%"></div>
+                        </div>
+                        <span class="skill-percentage">{{ skill.proficiency }}%</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Programming Skills -->
+        <div class="skills-category">
+            <h3 class="category-title">💻 Programming & Development</h3>
+            <div class="skills-grid">
+                {% for skill in programming_skills %}
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="{{ skill.icon_class|default:'fas fa-code' }}"></i>
+                    </div>
+                    <div class="skill-info">
+                        <h4>{{ skill.name }}</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: {{ skill.proficiency }}%"></div>
+                        </div>
+                        <span class="skill-percentage">{{ skill.proficiency }}%</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Tools & Software -->
+        <div class="skills-category">
+            <h3 class="category-title">🛠️ Tools & Software</h3>
+            <div class="skills-grid">
+                {% for skill in tools_skills %}
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="{{ skill.icon_class|default:'fas fa-tools' }}"></i>
+                    </div>
+                    <div class="skill-info">
+                        <h4>{{ skill.name }}</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: {{ skill.proficiency }}%"></div>
+                        </div>
+                        <span class="skill-percentage">{{ skill.proficiency }}%</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
